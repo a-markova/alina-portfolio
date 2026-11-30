@@ -5,21 +5,77 @@ import styles from './GaudyFrame.module.css'
 
 /* ── seasonal decor ── */
 
-const seasonFor = m => (m >= 2 && m <= 4 ? 'spring' : m >= 5 && m <= 7 ? 'summer' : m >= 8 && m <= 10 ? 'fall' : 'winter')
+// Thanksgiving is the fourth Thursday of November; winter starts the day after.
+const thanksgiving = year => {
+  const firstDay = new Date(year, 10, 1).getDay()
+  return 1 + ((4 - firstDay + 7) % 7) + 21
+}
+const seasonFor = date => {
+  const m = date.getMonth()
+  if (m === 10) return date.getDate() > thanksgiving(date.getFullYear()) ? 'winter' : 'fall'
+  return m >= 2 && m <= 4 ? 'spring' : m >= 5 && m <= 7 ? 'summer' : m >= 8 && m <= 9 ? 'fall' : 'winter'
+}
 const PARTICLES = {
   fall:   { cls: styles.leaf,   colors: ['#c4512a', '#d98a2b', '#8a3a1a'] },
   winter: { cls: styles.flake,  colors: ['#fff'] },
   spring: { cls: styles.petalP, colors: ['#f4b6c6', '#fbd3dd', '#e58aa0'] },
 }
 
+function Snowflake({ className }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" aria-hidden="true">
+      <g stroke="#fff" strokeWidth="1.8" strokeLinecap="round" fill="none">
+        {[0, 60, 120].map(a => <path key={a} d="M12 2 V22" transform={`rotate(${a} 12 12)`} />)}
+        {[0, 60, 120, 180, 240, 300].map(a => <path key={a} d="M9 5 L12 7.5 L15 5" transform={`rotate(${a} 12 12)`} />)}
+      </g>
+    </svg>
+  )
+}
+
+function Snowman() {
+  return (
+    <svg className={styles.snowman} viewBox="0 0 44 64" aria-hidden="true">
+      <ellipse cx="22" cy="62" rx="16" ry="2" fill="#dfe7f0" />
+      <circle cx="22" cy="49" r="13" fill="#fff" stroke="#d3dde8" />
+      <circle cx="22" cy="30" r="9.5" fill="#fff" stroke="#d3dde8" />
+      <circle cx="22" cy="15" r="7.5" fill="#fff" stroke="#d3dde8" />
+      <path d="M13 28 L4 22 M31 28 L40 21 M6 23 L3 20 M38 22 L41 18" stroke="#6b4a2e" strokeWidth="1.6" strokeLinecap="round" />
+      <rect x="15" y="20.5" width="14" height="4" rx="2" fill="#c0392b" />
+      <path d="M25 23 L27 33 L23 33 Z" fill="#c0392b" />
+      <path d="M26 26 L26.6 30 M24.6 26 L25 30" stroke="#f4d7d2" strokeWidth=".8" />
+      <circle cx="19.5" cy="13.5" r="1" fill="#2b2118" /><circle cx="24.5" cy="13.5" r="1" fill="#2b2118" />
+      <path d="M22 15.5 L28 17 L22 17.4 Z" fill="#e8832a" />
+      <circle cx="22" cy="28" r="1" fill="#2b2118" /><circle cx="22" cy="32" r="1" fill="#2b2118" />
+      <rect x="15" y="7" width="14" height="2.4" rx="1" fill="#2b2118" />
+      <rect x="17.5" y="1" width="9" height="6.5" rx="1" fill="#2b2118" />
+      <rect x="17.5" y="5" width="9" height="1.6" fill="#c0392b" />
+    </svg>
+  )
+}
+
+function Scarf() {
+  return (
+    <svg className={styles.scarf} viewBox="0 0 40 70" aria-hidden="true">
+      <path d="M2 8 Q20 0 38 8 L36 16 Q20 9 4 16 Z" fill="#c0392b" />
+      <path d="M8 13 Q12 38 9 60 L18 61 Q20 38 16 12 Z" fill="#c0392b" />
+      <path d="M17 12 Q24 34 25 54 L33 52 Q31 31 24 11 Z" fill="#a93226" />
+      <path d="M8.6 24 L16.9 23 M9 34 L17.4 33 M9 44 L17.6 43 M19.5 22 L26.5 20.5 M21.5 32 L28.6 30.5 M23 42 L30.6 40.5" stroke="#f5efe6" strokeWidth="2.2" />
+      <path d="M9.5 60 V66 M12 61 V67 M14.5 61 V67 M17 61 V66 M25.5 54 L26 60 M28 53.5 L28.8 59.5 M30.5 53 L31.5 59 M33 52.5 L34 58" stroke="#c0392b" strokeWidth="1.3" strokeLinecap="round" />
+    </svg>
+  )
+}
+
 function SeasonDecor({ season }) {
   const p = PARTICLES[season]
   return <>
-    {season === 'winter' && (
+    {season === 'winter' && <>
       <svg className={styles.snowcap} viewBox="0 0 160 30" preserveAspectRatio="none" aria-hidden="true">
         <path d="M2 24 Q6 10 22 12 Q34 2 52 9 Q66 0 82 8 Q98 1 112 9 Q128 3 140 12 Q156 10 158 24 Q150 30 140 25 Q130 31 118 26 Q100 32 84 26 Q66 32 50 26 Q34 31 22 26 Q10 31 2 24 Z" fill="#fff" stroke="#dfe7f0" />
       </svg>
-    )}
+      <Scarf />
+      <Snowman />
+      {[0, 1].map(k => <Snowflake key={k} className={`${styles.starFlake} ${styles['sf' + k]}`} />)}
+    </>}
     {season === 'spring' && [0, 1, 2].map(k => (
       <svg key={k} className={`${styles.blossom} ${styles['b' + k]}`} viewBox="0 0 40 40" aria-hidden="true">
         {[0, 72, 144, 216, 288].map(a => <ellipse key={a} cx="20" cy="11" rx="6" ry="9" fill="#f7c3d0" stroke="#e58aa0" transform={`rotate(${a} 20 20)`} />)}
@@ -47,6 +103,12 @@ function SeasonDecor({ season }) {
     {p && [0, 1, 2, 3].map(i => (
       <span key={i} className={`${styles.particle} ${p.cls}`} aria-hidden="true"
         style={{ left: `${10 + i * 24}%`, animationDelay: `${i * 1.7}s`, animationDuration: `${6 + (i % 3)}s`, background: p.colors[i % p.colors.length] }} />
+    ))}
+    {season === 'winter' && [0, 1, 2].map(i => (
+      <span key={`f${i}`} className={`${styles.particle} ${styles.fallingFlake}`} aria-hidden="true"
+        style={{ left: `${22 + i * 26}%`, animationDelay: `${0.8 + i * 2.1}s`, animationDuration: `${8 + i}s` }}>
+        <Snowflake />
+      </span>
     ))}
   </>
 }
@@ -106,7 +168,7 @@ export default function GaudyFrame({
   const [season, setSeason] = useState(null)
 
   // seasonal decor follows the visitor's date
-  useEffect(() => setSeason(seasonFor(new Date().getMonth())), [])
+  useEffect(() => setSeason(seasonFor(new Date())), [])
 
   // the cats (type "meow") bump any frame that's on screen as they run past
   useEffect(() => {
