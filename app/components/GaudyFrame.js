@@ -3,37 +3,6 @@ import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import styles from './GaudyFrame.module.css'
 
-// Carved shell / acanthus fan — the gaudier the better
-function Shell({ className }) {
-  const lobes = [-64, -42, -21, 0, 21, 42, 64]
-  return (
-    <svg className={className} viewBox="0 0 40 40" aria-hidden="true">
-      {lobes.map(a => (
-        <ellipse key={a} cx="20" cy="17" rx="4.2" ry="13" transform={`rotate(${a} 20 31)`} />
-      ))}
-      {lobes.map(a => (
-        <line key={`v${a}`} x1="20" y1="29" x2="20" y2="8" transform={`rotate(${a} 20 31)`} className={styles.vein} />
-      ))}
-      <path d="M8 33 Q4 27 9 25 Q12 25 11 29" className={styles.scroll} />
-      <path d="M32 33 Q36 27 31 25 Q28 25 29 29" className={styles.scroll} />
-      <circle cx="20" cy="31" r="5" />
-      <circle cx="20" cy="31" r="2" className={styles.jewel} />
-    </svg>
-  )
-}
-
-function Ornaments({ variant }) {
-  return <>
-    <Shell className={`${styles.orn} ${styles.crest}`} />
-    {variant !== 'oval' && <>
-      <Shell className={`${styles.orn} ${styles.tl}`} />
-      <Shell className={`${styles.orn} ${styles.tr}`} />
-      <Shell className={`${styles.orn} ${styles.bl}`} />
-      <Shell className={`${styles.orn} ${styles.br}`} />
-    </>}
-  </>
-}
-
 /* ── seasonal decor ── */
 
 const seasonFor = m => (m >= 2 && m <= 4 ? 'spring' : m >= 5 && m <= 7 ? 'summer' : m >= 8 && m <= 10 ? 'fall' : 'winter')
@@ -99,7 +68,6 @@ function Lightbox({ src, alt, caption, variant, medium, year, note, sold, onClos
       <div className={styles.lbInner} onClick={e => e.stopPropagation()}>
         <div className={`${styles.palette} ${styles.lbFrame}`} data-variant={variant}>
           <figure className={styles.frame}>
-            <Ornaments variant={variant} />
             <div className={styles.mat}><img src={src} alt={alt} className={styles.img} /></div>
             {caption && <figcaption className={styles.plaque}>{caption}</figcaption>}
           </figure>
@@ -118,11 +86,11 @@ function Lightbox({ src, alt, caption, variant, medium, year, note, sold, onClos
 }
 
 /**
- * A real painting hung in the page margin in an over-the-top flea market frame.
+ * A real painting hung in the page margin in a simple frame with a cream mat.
  * Click to take it off the wall; it dresses up for the season and gets knocked
  * crooked when the cats run past.
  *
- * variant: 'gold' | 'silver' | 'shabby' | 'pink' | 'oval'
+ * variant: 'gold' | 'silver' | 'shabby' (whitewashed) | 'pink' | 'oval' (gold cameo)
  * sold: crosses out the price and slaps a red gallery dot on the frame
  * medium / year / note: optional details shown when the painting is enlarged
  * side: 'left' | 'right' — which page margin it hangs in; pass null and a
@@ -177,8 +145,6 @@ export default function GaudyFrame({
           </svg>
 
           <figure ref={ref} className={styles.frame}>
-            <Ornaments variant={variant} />
-
             <div className={styles.mat}>
               <img src={src} alt={alt} className={styles.img} />
             </div>
