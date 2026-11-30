@@ -10,7 +10,7 @@ const signature = Mrs_Saint_Delafield({ weight: '400', subsets: ['latin'], varia
 
 export const metadata = {
   title: { default: 'Alina Markova', template: '%s | Alina Markova' },
-  description: 'Business intelligence analyst at Scientist.com, a life sciences research marketplace, working toward product management.',
+  description: 'Product-minded business intelligence analyst at Scientist.com, a life sciences research marketplace.',
 }
 
 export default function RootLayout({ children }) {
