@@ -38,7 +38,7 @@ export default function Hero() {
               Alina<br /><em className={styles.nameAccent}>Markova</em>
             </h1>
             <p className={styles.tagline}>
-              I'm a business intelligence analyst at Scientist.com, a marketplace for life sciences research, working toward product management. I build the reporting our teams, customers, and suppliers rely on. Away from work I paint, get outside, and hang out with my two tabby cats.
+              I'm a product-minded business intelligence analyst at Scientist.com, a marketplace for life sciences research. I build the reporting our teams, customers, and suppliers rely on. Away from work I paint, get outside, and hang out with my two tabby cats.
             </p>
           </motion.div>
 
