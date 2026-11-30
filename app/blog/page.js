@@ -7,6 +7,14 @@ import Signature from '../components/Signature'
 
 const posts = [
   {
+    slug: 'living-to-live',
+    date: 'Nov 30, 2026',
+    title: 'Living to Live: The Hobby-less-ness Epidemic',
+    description: 'What the research says about painting, playing, and having a life outside work, from lower cortisol to longer lives.',
+    tags: ['Life', 'Wellbeing'],
+    href: '/blog/living-to-live',
+  },
+  {
     slug: 'max-diff',
     date: 'May 27, 2026',
     title: 'MaxDiff Analysis of MSBA Class Preferences',
