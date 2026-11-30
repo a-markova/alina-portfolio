@@ -62,6 +62,13 @@ const entries = [
     href: '/projects/uplift-model',
   },
   {
+    date: 'Fall 2025',
+    project: 'Opioid Overdose & Treatment Access',
+    description: 'Team project linking county overdose rates to income, unemployment, and SAMHSA treatment program access.',
+    tags: ['Public Health', 'Regression', 'Tableau'],
+    href: '/projects/samhsa-access',
+  },
+  {
     date: 'Nov. 2025',
     project: 'Rent the Runway Reviews',
     description: 'Sentiment, event type, and fit prediction on 190k+ reviews.',

@@ -35,6 +35,15 @@ const projects = [
     image: '/images/petco/cover.svg',
   },
   {
+    slug: 'samhsa-access',
+    type: 'Public health · Regression',
+    title: 'Does having a treatment clinic nearby change overdose risk?',
+    name: 'Opioid Overdose & Treatment Access',
+    desc: 'Team project merging CDC county overdose data with SAMHSA treatment program locations across 3,081 U.S. counties. Lower-income counties saw about 37% higher overdose rates, and having a clinic alone didn\'t close the gap.',
+    chips: ['Python', 'Negative binomial', 'Tableau', 'Public health'],
+    image: '/images/samhsa/cover.svg',
+  },
+  {
     slug: 'variance-agent',
     type: 'AI Agent · Analytics Engineering',
     title: 'Why did revenue miss the projection?',

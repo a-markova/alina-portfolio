@@ -16,20 +16,20 @@ const projects = [
     href: '/projects/petco',
   },
   {
+    type: 'Public health · Regression',
+    title: 'Does having a treatment clinic nearby change overdose risk?',
+    name: 'Opioid Overdose & Treatment Access',
+    desc: 'Team project merging CDC county overdose data with SAMHSA treatment program locations across 3,081 U.S. counties. Lower-income counties saw about 37% higher overdose rates, and having a clinic alone didn\'t close the gap.',
+    chips: ['Python', 'Negative binomial', 'Tableau', 'Public health'],
+    href: '/projects/samhsa-access',
+  },
+  {
     type: 'AI Agent · Analytics Engineering',
     title: 'Why did revenue miss the projection?',
     name: 'Variance Intelligence Agent',
     desc: 'Agentic pipeline for a live entertainment company that compares revenue projections to actuals and autonomously surfaces explanations using LLMs and web search.',
     chips: ['Python', 'LLM', 'SQL', 'RAG'],
     href: '/projects/variance-agent',
-  },
-  {
-    type: 'Machine learning · NLP',
-    title: "Can a dress review predict if it'll fit?",
-    name: 'Rent the Runway Reviews',
-    desc: '190k+ Rent the Runway reviews across three ML tasks — sentiment, event type, and fit prediction.',
-    chips: ['Python', 'scikit-learn', 'TF-IDF', 'NLP'],
-    href: '/projects/rent-the-runway',
   },
   {
     type: 'Causal inference · Marketing',
